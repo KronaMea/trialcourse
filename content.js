@@ -1,450 +1,109 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Present Continuous - Interactive Lesson (A2)</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Goal-Setting Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: linear-gradient(135deg, #74b9ff, #a29bfe);
-    min-height: 100vh;
-    padding: 20px;
-    color: #2d3436;
-  }
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    background: #fff;
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-  }
-  h1 {
-    text-align: center;
-    color: #6c5ce7;
-    margin-bottom: 10px;
-    font-size: 2.2em;
-  }
-  .subtitle {
-    text-align: center;
-    color: #636e72;
-    margin-bottom: 25px;
-    font-style: italic;
-  }
-  .section {
-    background: #f8f9fa;
-    border-left: 5px solid #6c5ce7;
-    padding: 20px;
-    margin-bottom: 25px;
-    border-radius: 10px;
-  }
-  .section h2 {
-    color: #6c5ce7;
-    margin-bottom: 12px;
-  }
-  .rule {
-    background: #fff;
-    padding: 12px 15px;
-    margin: 10px 0;
-    border-radius: 8px;
-    font-family: 'Courier New', monospace;
-    border: 1px dashed #b2bec3;
-  }
-  .example {
-    background: #dfe6e9;
-    padding: 10px 15px;
-    margin: 8px 0;
-    border-radius: 8px;
-    font-style: italic;
-  }
-  .example b { color: #d63031; }
-  .activity {
-    background: #fff;
-    border: 2px solid #74b9ff;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 25px;
-  }
-  .activity h3 {
-    color: #0984e3;
-    margin-bottom: 15px;
-  }
-  .question {
-    background: #f1f2f6;
-    padding: 12px;
-    margin: 10px 0;
-    border-radius: 8px;
-  }
-  .options button, .btn {
-    background: #74b9ff;
-    color: #fff;
-    border: none;
-    padding: 8px 16px;
-    margin: 4px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 15px;
-    transition: 0.2s;
-  }
-  .options button:hover, .btn:hover {
-    background: #0984e3;
-    transform: translateY(-2px);
-  }
-  .options button.correct { background: #00b894; }
-  .options button.wrong { background: #d63031; }
-  input[type="text"] {
-    padding: 8px 12px;
-    border: 2px solid #b2bec3;
-    border-radius: 6px;
-    font-size: 15px;
-    width: 180px;
-  }
-  input[type="text"]:focus { outline: none; border-color: #6c5ce7; }
-  .feedback {
-    margin-top: 8px;
-    font-weight: bold;
-    min-height: 20px;
-  }
-  .feedback.ok { color: #00b894; }
-  .feedback.no { color: #d63031; }
-  .score-box {
-    background: linear-gradient(135deg, #fdcb6e, #e17055);
-    color: #fff;
-    padding: 15px;
-    border-radius: 10px;
-    text-align: center;
-    font-size: 1.3em;
-    font-weight: bold;
-    margin-bottom: 20px;
-  }
-  .check-btn {
-    background: #00b894;
-    color: #fff;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    margin-top: 10px;
-  }
-  .check-btn:hover { background: #00a381; }
-  .reset-btn {
-    background: #636e72;
-    color: #fff;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    display: block;
-    margin: 20px auto 0;
-  }
-  .reset-btn:hover { background: #2d3436; }
-  .drag-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    min-height: 50px;
-    background: #dfe6e9;
-    padding: 10px;
-    border-radius: 8px;
-    margin: 10px 0;
-  }
-  .word-bank {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 10px 0;
-  }
-  .word {
-    background: #ffeaa7;
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: grab;
-    user-select: none;
-    border: 1px solid #fdcb6e;
-  }
-  .word.placed { opacity: 0.4; cursor: default; }
-  .drop-zone {
-    min-width: 60px;
-    min-height: 30px;
-    background: #fff;
-    border: 2px dashed #636e72;
-    border-radius: 6px;
-    padding: 4px 8px;
-    display: inline-block;
-    margin: 0 4px;
-  }
-  .drop-zone.filled { border-style: solid; background: #55efc4; }
+:root{--bg:#eef4f2;--card:#fff;--ink:#14324a;--line:#b9cfca;--hi:#f2b134;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1f2c;--card:#17303f;--ink:#e8f1ef;--line:#3c5a68;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',Verdana,sans-serif}
+main{max-width:820px;margin:auto;padding:20px}
+h1,h2{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;line-height:1.1}
+h1{font-size:clamp(2.4rem,8vw,4.2rem);margin:.6em 0 .2em}
+h2{margin-top:2em;border-top:6px solid var(--hi);padding-top:.5em}
+a{color:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 18px;margin:12px 0}
+label{display:block;font-weight:700;margin:14px 0 4px}
+textarea,input,select{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+textarea{min-height:80px}
+button{font:inherit;font-weight:700;background:var(--hi);color:#14324a;border:0;border-radius:6px;padding:10px 18px;margin:12px 0;cursor:pointer}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ok{border:3px solid #2e9e6b}.no{border:3px solid #d0574f}
 </style>
 </head>
-<body>
-<div class="container">
-  <h1>📘 Present Continuous</h1>
-  <p class="subtitle">Interactive English Lesson — Level A2</p>
+<body><main>
+<h1>The Goal-Setting Lab</h1>
+<p>Can you turn an ambition into an achievable goal in 90 days?</p>
 
-  <div class="score-box">
-    Your Score: <span id="score">0</span> / <span id="total">0</span>
-  </div>
+<h2>Your task</h2>
+<p>You are goal-setting consultants. Investigate, then design a 90-day plan that works in real life, not just on paper.</p>
+<p>Roles: <b>Researcher</b> finds information, <b>Analyst</b> checks and summarises it, <b>Consultant</b> presents and defends it. In a pair, share the Consultant role.</p>
+<div class="card"><p><b>Your client: Alex, 23</b>, linguistics graduate with good English but no professional translation experience.</p>
+<p>“I want to become a successful freelance translator, build a strong portfolio and start earning money within three months.”</p>
+<p>Has: 10 hours a week, €150 a month, a laptop. Challenges: full-time job, procrastination, trouble prioritising, over-ambitious deadlines.</p></div>
 
-  <!-- THEORY -->
-  <div class="section">
-    <h2>📖 Grammar Rules</h2>
-    <p>We use the <b>Present Continuous</b> for actions happening <b>now</b> or <b>around now</b>.</p>
-    <div class="rule">
-      ✅ (+) Subject + <b>am/is/are</b> + verb<b>-ing</b><br>
-      ❌ (−) Subject + <b>am/is/are + not</b> + verb<b>-ing</b><br>
-      ❓ (?) <b>Am/Is/Are</b> + subject + verb<b>-ing</b>?
-    </div>
-    <div class="example">She <b>is reading</b> a book now.</div>
-    <div class="example">They <b>are not playing</b> football. / They <b>aren't playing</b> football.</div>
-    <div class="example"><b>Are</b> you <b>listening</b> to me?</div>
-    <p style="margin-top:10px;">⚠️ <b>Spelling rules:</b></p>
-    <ul style="margin-left:20px;">
-      <li>Most verbs: add <b>-ing</b> → play → playing</li>
-      <li>Verbs ending in <b>-e</b>: drop the <b>e</b> → write → writing</li>
-      <li>Short verbs (CVC): double the last letter → run → running, sit → sitting</li>
-    </ul>
-  </div>
+<h2>Mission 1. Investigate (7 min)</h2>
+<p>Team A reads <a target="_blank" href="https://www.colorado.edu/artssciences-advising/resource-library/life-skills/SMART-goals-action-plans">University of Colorado Boulder</a>. Team B reads <a target="_blank" href="https://success.oregonstate.edu/learning-corner/procrastination-motivation/goal-setting-101">Oregon State University</a>. Then swap findings.</p>
+<div id="m1"></div>
 
-  <!-- ACTIVITY 1: Multiple Choice -->
-  <div class="activity">
-    <h3>🎯 Activity 1 — Choose the correct form</h3>
-    <div id="mc-container"></div>
-  </div>
+<h2>Mission 2. Decode the language (8 min)</h2>
+<div id="match"></div>
+<p>Now complete the sentences. Change the form if necessary.</p>
+<div id="gaps"></div>
+<button id="check">Check answers</button> <span id="score" role="status"></span>
 
-  <!-- ACTIVITY 2: Fill in the blanks -->
-  <div class="activity">
-    <h3>✏️ Activity 2 — Fill in the blanks</h3>
-    <p>Type the correct Present Continuous form.</p>
-    <div id="fill-container"></div>
-    <button class="check-btn" onclick="checkFill()">Check Answers</button>
-    <div id="fill-feedback" class="feedback"></div>
-  </div>
+<h2>Mission 3. Goal makeover (8 min)</h2>
+<div class="card"><p>“I will become a professional freelance translator, earn €3,000 a month, build a portfolio of 20 projects and find 10 regular clients within 90 days. I will work on this every evening after my full-time job.”</p></div>
+<div id="m3"></div>
 
-  <!-- ACTIVITY 3: Word Order -->
-  <div class="activity">
-    <h3>🧩 Activity 3 — Put the words in the correct order</h3>
-    <p>Click the words to build the sentence.</p>
-    <div id="wo-container"></div>
-  </div>
+<h2>Mission 4. The 90-day strategy (15 min)</h2>
+<p>Negotiate before you type: “Wouldn’t that be too ambitious?” “I see your point, but…” “What if Alex doesn’t have enough time?”</p>
+<p>Include 3 measurable milestones, 2 setbacks with solutions and at least 4 target expressions.</p>
+<div id="goal"></div><div class="days" id="days"></div><div id="rest"></div>
+<p id="used" role="status"></p>
+<button id="copy">Copy our plan</button> <span id="copied" role="status"></span>
+<textarea id="out" hidden aria-label="Your plan as text"></textarea>
 
-  <!-- ACTIVITY 4: Negative & Questions -->
-  <div class="activity">
-    <h3>💬 Activity 4 — Make negatives or questions</h3>
-    <p>Complete each sentence.</p>
-    <div id="neg-container"></div>
-    <button class="check-btn" onclick="checkNeg()">Check Answers</button>
-    <div id="neg-feedback" class="feedback"></div>
-  </div>
-
-  <button class="reset-btn" onclick="location.reload()">🔄 Restart Lesson</button>
-</div>
-
+<h2>Present and reflect</h2>
+<p>3 minutes to present. The other team asks two questions, e.g. “How will Alex maintain momentum?”</p>
+<p>You will be assessed on: a realistic plan, reasons for your decisions, natural use of the target language and answers to questions.</p>
+<p>Exit ticket (Zoom chat): one sentence about your own goal using a new expression.</p>
+</main>
 <script>
-  let score = 0;
-  let total = 0;
+const $=id=>document.getElementById(id);
+const field=(box,id,text)=>$(box).insertAdjacentHTML('beforeend',`<div><label for="${id}">${text}</label><textarea id="${id}" data-save></textarea></div>`);
+field('m1','q1','Why is a big ambition not enough?');
+field('m1','q2','Three features of an achievable goal');
+field('m1','q3','How can you handle obstacles and track progress?');
+field('m3','p','Four problems with this plan');
+field('m3','g','Our realistic version, and why it is better');
+field('goal','main','Main goal for Day 90');
+['1–30','31–60','61–90'].forEach((d,i)=>field('days','d'+i,'Days '+d));
+field('rest','res','How we use 10 hours a week and €150 a month');
+field('rest','risk','Setbacks and solutions');
+field('rest','acc','How Alex stays accountable');
 
-  // ---------- ACTIVITY 1: Multiple Choice ----------
-  const mcQuestions = [
-    { q: "Look! The baby ___.", opts: ["sleeps","is sleeping","are sleeping"], a: 1 },
-    { q: "We ___ English right now.", opts: ["are studying","is studying","am studying"], a: 0 },
-    { q: "She ___ a red dress today.", opts: ["is wear","wearing","is wearing"], a: 2 },
-    { q: "The children ___ in the park.", opts: ["is running","are runing","are running"], a: 2 },
-    { q: "I ___ a letter to my friend.", opts: ["am writeing","am writing","is writing"], a: 1 }
-  ];
+const words=['overestimate one’s capacity','allocate resources','prioritise competing demands','anticipate potential setbacks','establish measurable milestones','maintain momentum','fall short of expectations','hold oneself accountable'];
+const defs=[['to keep making progress',5],['to accept responsibility for keeping your commitments',7],['to expect more of yourself than is realistic',0],['to divide time, money or energy',1],['to identify possible problems in advance',3],['to set clear intermediate targets',4],['to fail to reach the expected standard',6],['to decide which of several demands comes first',2]];
+defs.forEach(([d,a],i)=>$('match').insertAdjacentHTML('beforeend',`<label for="m${i}">${d}</label><select id="m${i}" data-save data-a="^${words[a]}$"><option value="">Choose an expression</option>${words.map(w=>`<option>${w}</option>`).join('')}</select>`));
 
-  const mcContainer = document.getElementById('mc-container');
-  mcQuestions.forEach((item, idx) => {
-    total++;
-    const div = document.createElement('div');
-    div.className = 'question';
-    div.innerHTML = `<p><b>${idx+1}.</b> ${item.q}</p><div class="options" id="mc-${idx}"></div><div class="feedback" id="mc-fb-${idx}"></div>`;
-    mcContainer.appendChild(div);
-    const optsDiv = div.querySelector('.options');
-    item.opts.forEach((opt, i) => {
-      const b = document.createElement('button');
-      b.textContent = opt;
-      b.onclick = () => {
-        const buttons = optsDiv.querySelectorAll('button');
-        buttons.forEach(btn => btn.disabled = true);
-        if (i === item.a) {
-          b.classList.add('correct');
-          document.getElementById(`mc-fb-${idx}`).textContent = "✅ Correct!";
-          document.getElementById(`mc-fb-${idx}`).className = "feedback ok";
-          score++;
-        } else {
-          b.classList.add('wrong');
-          buttons[item.a].classList.add('correct');
-          document.getElementById(`mc-fb-${idx}`).textContent = "❌ The correct answer is: " + item.opts[item.a];
-          document.getElementById(`mc-fb-${idx}`).className = "feedback no";
-        }
-        updateScore();
-      };
-      optsDiv.appendChild(b);
-    });
-  });
+const gaps=[
+['If you forget about your full-time job when planning, you may end up ___.','^overestimating (your|my|their|one.?s) capacity$'],
+['With only €150 and 10 hours, Alex must ___ carefully so every euro and hour has a purpose.','^allocate (the |their )?resources$'],
+['When work, a translation sample and a course all need attention tonight, you have to ___.','^priorit[is]se competing demands$'],
+['“Improve my portfolio” is vague. “One sample by Day 14, three by Day 45” helps you ___.','^establish measurable milestones$'],
+['A client may reply late or your laptop may break, so ___ before you start.','^anticipate potential setbacks$'],
+['Week 7 feels slow. A small weekly win helps you ___.','^maintain (your )?momentum$']];
+gaps.forEach(([s,a],i)=>$('gaps').insertAdjacentHTML('beforeend',`<label for="f${i}">${i+1}. ${s}</label><input id="f${i}" data-save data-a="${a}" autocomplete="off">`));
 
-  // ---------- ACTIVITY 2: Fill in the blanks ----------
-  const fillQuestions = [
-    { before: "My brother", after: "video games now.", answer: "is playing", hint: "(play)" },
-    { before: "The birds", after: "in the sky.", answer: "are flying", hint: "(fly)" },
-    { before: "I", after: "my homework at the moment.", answer: "am doing", hint: "(do)" },
-    { before: "Sarah and Tom", after: "to music.", answer: "are listening", hint: "(listen)" },
-    { before: "It", after: "outside.", answer: "is raining", hint: "(rain)" }
-  ];
+$('check').onclick=()=>{let n=0,all=document.querySelectorAll('[data-a]');
+all.forEach(e=>{const ok=new RegExp(e.dataset.a,'i').test(e.value.trim());e.className=ok?'ok':'no';e.setAttribute('aria-invalid',!ok);n+=ok});
+$('score').textContent=`${n} of ${all.length} correct. Fix the red ones and check again.`};
 
-  const fillContainer = document.getElementById('fill-container');
-  fillQuestions.forEach((item, idx) => {
-    total++;
-    const div = document.createElement('div');
-    div.className = 'question';
-    div.innerHTML = `${item.before} <input type="text" id="fill-${idx}" placeholder="${item.hint}"> ${item.after}`;
-    fillContainer.appendChild(div);
-  });
+const plan=['main','d0','d1','d2','res','risk','acc'];
+const stems=[/overestimat\w* .{0,12}capacity/i,/allocat\w* .{0,12}resources/i,/priorit\w* .{0,12}competing demands/i,/anticipat\w* .{0,12}setbacks?/i,/establish\w* .{0,12}milestones?/i,/(maintain|keep)\w* .{0,12}momentum/i,/(fall|falls|fell|fallen|falling) short of/i,/(hold|holds|held|holding) \w+ accountable/i];
+function count(){const t=plan.map(i=>$(i).value).join(' ');$('used').textContent=`Target expressions in your plan: ${stems.filter(r=>r.test(t)).length} of 8`}
 
-  function checkFill() {
-    let correct = 0;
-    fillQuestions.forEach((item, idx) => {
-      const input = document.getElementById(`fill-${idx}`);
-      const user = input.value.trim().toLowerCase();
-      if (user === item.answer.toLowerCase()) {
-        input.style.borderColor = '#00b894';
-        input.style.background = '#d4f5e9';
-        correct++;
-      } else {
-        input.style.borderColor = '#d63031';
-        input.style.background = '#fde2e2';
-      }
-    });
-    const fb = document.getElementById('fill-feedback');
-    fb.textContent = `You got ${correct} / ${fillQuestions.length} correct.`;
-    fb.className = correct === fillQuestions.length ? "feedback ok" : "feedback no";
-    // update global score (only first attempt counted simply)
-    // We'll just show the result; global score tracks MC + WO + Neg
-  }
+document.querySelectorAll('[data-save]').forEach(e=>{
+try{e.value=localStorage.getItem('gsl-'+e.id)||''}catch(x){}
+e.addEventListener('input',()=>{e.className='';count();try{localStorage.setItem('gsl-'+e.id,e.value)}catch(x){}})});
+count();
 
-  // ---------- ACTIVITY 3: Word Order ----------
-  const woQuestions = [
-    { words: ["playing","is","tennis","She"], answer: "She is playing tennis" },
-    { words: ["not","are","They","watching","TV"], answer: "They are not watching TV" },
-    { words: ["you","Are","a","drawing","picture","?"], answer: "Are you drawing a picture?" },
-    { words: ["cooking","dad","My","is","dinner"], answer: "My dad is cooking dinner" }
-  ];
-
-  const woContainer = document.getElementById('wo-container');
-  woQuestions.forEach((item, idx) => {
-    total++;
-    const div = document.createElement('div');
-    div.className = 'question';
-    div.innerHTML = `
-      <p><b>${idx+1}.</b> Build the sentence:</p>
-      <div class="word-bank" id="wb-${idx}"></div>
-      <div>Your sentence: <span class="drop-zone" id="dz-${idx}"></span></div>
-      <div class="feedback" id="wo-fb-${idx}"></div>
-    `;
-    woContainer.appendChild(div);
-    const wb = div.querySelector('.word-bank');
-    const shuffled = [...item.words].sort(() => Math.random() - 0.5);
-    shuffled.forEach(w => {
-      const span = document.createElement('span');
-      span.className = 'word';
-      span.textContent = w;
-      span.onclick = () => {
-        if (span.classList.contains('placed')) return;
-        span.classList.add('placed');
-        const dz = document.getElementById(`dz-${idx}`);
-        const newSpan = document.createElement('span');
-        newSpan.className = 'word';
-        newSpan.textContent = w;
-        newSpan.onclick = () => {
-          newSpan.remove();
-          span.classList.remove('placed');
-          checkWO(idx);
-        };
-        dz.appendChild(newSpan);
-        checkWO(idx);
-      };
-      wb.appendChild(span);
-    });
-  });
-
-  function checkWO(idx) {
-    const dz = document.getElementById(`dz-${idx}`);
-    const words = Array.from(dz.querySelectorAll('.word')).map(s => s.textContent);
-    const sentence = words.join(' ');
-    const fb = document.getElementById(`wo-fb-${idx}`);
-    if (sentence === "") {
-      fb.textContent = "";
-      return;
-    }
-    if (sentence === woQuestions[idx].answer) {
-      fb.textContent = "✅ Perfect!";
-      fb.className = "feedback ok";
-      // count score only once
-      if (!dz.dataset.done) {
-        dz.dataset.done = "1";
-        score++;
-        updateScore();
-      }
-    } else {
-      fb.textContent = "";
-      fb.className = "feedback";
-      dz.dataset.done = "";
-    }
-  }
-
-  // ---------- ACTIVITY 4: Negatives / Questions ----------
-  const negQuestions = [
-    { q: "He is watching TV. (make negative)", answer: ["he is not watching tv","he isn't watching tv"], hint: "He ___ TV." },
-    { q: "They are eating lunch. (make negative)", answer: ["they are not eating lunch","they aren't eating lunch"], hint: "They ___ lunch." },
-    { q: "She is reading. (make a question)", answer: ["is she reading?"], hint: "___ ?" },
-    { q: "You are sleeping. (make a question)", answer: ["are you sleeping?"], hint: "___ ?" }
-  ];
-
-  const negContainer = document.getElementById('neg-container');
-  negQuestions.forEach((item, idx) => {
-    total++;
-    const div = document.createElement('div');
-    div.className = 'question';
-    div.innerHTML = `<p><b>${idx+1}.</b> ${item.q}</p>
-      <input type="text" id="neg-${idx}" placeholder="${item.hint}" style="width:90%;">
-      <div class="feedback" id="neg-fb-${idx}"></div>`;
-    negContainer.appendChild(div);
-  });
-
-  function checkNeg() {
-    let correct = 0;
-    negQuestions.forEach((item, idx) => {
-      const input = document.getElementById(`neg-${idx}`);
-      const user = input.value.trim().toLowerCase();
-      const fb = document.getElementById(`neg-fb-${idx}`);
-      if (item.answer.includes(user)) {
-        input.style.borderColor = '#00b894';
-        input.style.background = '#d4f5e9';
-        fb.textContent = "✅ Correct!";
-        fb.className = "feedback ok";
-        correct++;
-      } else {
-        input.style.borderColor = '#d63031';
-        input.style.background = '#fde2e2';
-        fb.textContent = "❌ Correct answer: " + item.answer[0];
-        fb.className = "feedback no";
-      }
-    });
-    const totalFb = document.getElementById('neg-feedback');
-    totalFb.textContent = `You got ${correct} / ${negQuestions.length} correct.`;
-    totalFb.className = correct === negQuestions.length ? "feedback ok" : "feedback no";
-  }
-
-  // ---------- Score ----------
-  function updateScore() {
-    document.getElementById('score').textContent = score;
-    document.getElementById('total').textContent = total;
-  }
-  updateScore();
+$('copy').onclick=async()=>{const t=plan.map(i=>document.querySelector(`label[for=${i}]`).textContent+':\n'+$(i).value).join('\n\n');
+try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste it into the Zoom chat.'}
+catch(x){$('out').hidden=false;$('out').value=t;$('out').select();$('copied').textContent='Select the text below and copy it.'}};
 </script>
 </body>
 </html>
